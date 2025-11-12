@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Vista de efectos de clima (fondo) -->
+    <com.example.aplicacionclimamovil.WeatherEffectView
+        android:id="@+id/weatherEffectView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Contenido principal -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+
+
+        <!-- TARJETA DE RESULTADO -->
+        <LinearLayout
+            android:id="@+id/resultCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center_horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/weatherIcon"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/cityName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="24sp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/localTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="#DDDDDD"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/temperature"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="30sp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/description"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="18sp"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
+                android:id="@+id/humidity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="#DDDDDD"
+                android:layout_marginBottom="6dp" />
+
+            <TextView
+                android:id="@+id/wind"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:textColor="#DDDDDD"
+                android:layout_marginBottom="6dp" />
+
+        </LinearLayout>
+    <!-- Campo de texto -->
+    <EditText
+        android:id="@+id/cityInput"
+        android:hint="Ingrese ciudad"
+        android:background="@android:color/white"
+        android:padding="14dp"
+        android:textSize="16sp"
+
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cornerRadius="280dp"
+        />
+
+    <!-- Contenedor de botones -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/logoutButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="16dp"
+            android:contentDescription="Cerrar sesión"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_logout"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconTint="@android:color/white"
+            app:backgroundTint="#F44336"
+            style="@style/Widget.Material3.Button.Icon" />
+        <!-- Botón Buscar -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/searchButton"
+            android:layout_weight="1"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:text="Buscar"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/baseline_search_24"
+            app:iconPadding="8dp"
+            app:iconGravity="textStart"
+            app:iconTint="@android:color/white"
+            app:elevation="6dp"
+            app:backgroundTint="#2196F3"
+            style="@style/Widget.Material3.Button.ElevatedButton" />
+
+        <!-- Espacio entre botones -->
+        <Space
+            android:layout_width="12dp"
+            android:layout_height="0dp" />
+
+        <!-- Botón Ubicación -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/locationButton"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="Obtener ubicación actual"
+            app:cornerRadius="500dp"
+            app:icon="@drawable/baseline_location_pin_24"
+            app:iconTint="@android:color/white"
+            app:elevation="6dp"
+            app:backgroundTint="#FF5722"
+            style="@style/Widget.Material3.Button.Icon" />
+
+
+    </LinearLayout>
+        <!-- Texto de error -->
+        <TextView
+            android:id="@+id/errorText"
+            android:textColor="@android:color/holo_red_dark"
+            android:visibility="gone"
+            android:layout_marginTop="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+</FrameLayout>
